@@ -112,7 +112,7 @@ label{display:block;font-size:12.5px;font-weight:800;color:var(--mute);margin:12
 .dial circle{fill:none;stroke-width:7;stroke-linecap:round}
 .dial .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 20px Sora,sans-serif;font-variant-numeric:tabular-nums}
 .dial small{display:block;font:700 10.5px Manrope,sans-serif;color:var(--mute)}
-#arc{transition:stroke-dashoffset 1s var(--ease)}
+#arc{filter:drop-shadow(0 0 3px rgba(255,182,39,.8))}
 .search{margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:13px;perspective:900px}
 .tile{position:relative;min-width:0;animation:tile .6s var(--spring) both;animation-delay:calc(var(--i)*55ms)}
@@ -176,9 +176,53 @@ label{display:block;font-size:12.5px;font-weight:800;color:var(--mute);margin:12
 .loading{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);font-weight:800}
 body.tabbed #home{padding-top:calc(var(--st) + 68px)}
 body.tabbed #toast{top:calc(var(--st) + 58px)}
+/* ---- glossy app icons ---- */
+.ic{border-radius:30%;box-shadow:0 12px 24px color-mix(in srgb,var(--c) 45%,transparent),inset 0 2px 2px rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.22);text-shadow:0 4px 6px rgba(0,0,0,.35)}
+.ic::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(165deg,rgba(255,255,255,.42),rgba(255,255,255,0) 48%),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%) 220% 0/260% 100% no-repeat;animation:glint 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)}
+@keyframes glint{0%,60%{background-position:0 0,220% 0}100%{background-position:0 0,-120% 0}}
+#secDot{transform-origin:50px 50px}
+
+/* ---- home style 2: phone icons ---- */
+[data-style=icons] .grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 8px}
+[data-style=icons] .tile{animation-name:popIn}
+@keyframes popIn{from{opacity:0;transform:scale(0) rotate(-40deg)}}
+[data-style=icons] .face{min-height:0;align-items:center;text-align:center;padding:8px 4px;background:none;border-color:transparent;box-shadow:none;overflow:visible}
+[data-style=icons] .face::before{display:none}
+[data-style=icons] .ic{width:74px;height:74px;font-size:37px}
+[data-style=icons] .nm{font-size:12.5px}
+[data-style=icons] .ds{display:none}
+
+/* ---- home style 3: list ---- */
+[data-style=list] .grid{grid-template-columns:1fr;gap:10px}
+[data-style=list] .tile{animation-name:slideL}
+[data-style=list] .tile:nth-child(even){animation-name:slideR}
+@keyframes slideL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes slideR{from{opacity:0;transform:translateX(90px)}}
+[data-style=list] .face{min-height:0;flex-direction:row;align-items:center;padding:12px 40px 12px 14px;border-left:4px solid var(--c)}
+[data-style=list] .face:not([data-act])::after{content:"›";position:absolute;right:16px;top:50%;translate:0 -50%;font-size:28px;color:var(--c);animation:nudge 1.2s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateX(6px)}}
+[data-style=list] .editing .face::after{display:none}
+[data-style=list] .editing .face{padding-right:118px}
+[data-style=list] .tools{top:50%;translate:0 -50%}
+
+/* ---- home style 4: bubbles ---- */
+[data-style=bubbles] .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+[data-style=bubbles] .tile{animation-name:bubbleIn;animation-duration:.9s}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(160px) scale(.2)}}
+[data-style=bubbles] .face{aspect-ratio:1;height:auto;min-height:0;border-radius:50%;align-items:center;justify-content:center;text-align:center;gap:8px;padding:14px;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);box-shadow:inset 0 0 34px color-mix(in srgb,var(--c) 34%,transparent)}
+[data-style=bubbles] .ic{border-radius:50%;animation:bob 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.4s)}
+@keyframes bob{from{translate:0 -4px}to{translate:0 4px}}
+[data-style=bubbles] .nm{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+[data-style=bubbles] .ds{display:none}
+[data-style=bubbles] .tools{left:0;right:0;justify-content:center}
+
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.styles .btn{flex-direction:column;padding:18px 8px;border:2px solid transparent}
+.styles .btn b{font-size:28px}
+.styles .btn.sel{border-color:var(--amber);background:rgba(255,182,39,.18)}
 .confetti{position:fixed;z-index:70;top:-14px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate3d(var(--dx),108vh,0) rotate(760deg)}}
-@media (max-width:420px){.dial{width:96px;height:96px}.dial .t{font-size:16px}.dock button{min-width:58px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.dock button{min-width:0!important;padding:6px 7px!important;font-size:10px!important}.dial{width:96px;height:96px}.dial .t{font-size:16px}.dock button{min-width:58px}.grid{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -232,9 +276,9 @@ body.tabbed #toast{top:calc(var(--st) + 58px)}
       <h2 id="unitName"></h2>
       <div class="sub" id="dateLine"></div>
     </div>
-    <div class="dial" title="Time elapsed in this shift">
-      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="rgba(150,175,255,.14)"/><circle id="arc" cx="50" cy="50" r="45" stroke="url(#g)" stroke-dasharray="282.74" stroke-dashoffset="282.74"/></svg>
-      <div class="t"><div><span id="clock"></span><small id="shift"></small></div></div>
+    <div class="dial" title="Seconds">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="rgba(150,175,255,.14)"/><circle id="arc" cx="50" cy="50" r="45" stroke="url(#g)" stroke-dasharray="282.74" stroke-dashoffset="282.74"/><circle id="secDot" cx="95" cy="50" r="2.5" style="fill:#fff;filter:drop-shadow(0 0 4px #ffd34d)"/></svg>
+      <div class="t"><div><span id="clock"></span><small id="secs"></small></div></div>
     </div>
   </section>
   <input class="input search rise" style="--d:.14s" id="search" type="search" placeholder="🔍  Search apps" aria-label="Search apps">
@@ -244,6 +288,7 @@ body.tabbed #toast{top:calc(var(--st) + 58px)}
 <nav class="dock hide" id="dock">
   <button id="dSwitch"><span>🚪</span>Exit</button>
   <button id="dRefresh"><span>🔄</span>Refresh</button>
+  <button id="dStyle"><span>🎨</span>Style</button>
   <button id="dAdmin"><span id="dAdminIco">🔒</span><i id="dAdminTxt" style="font-style:normal">Admin</i></button>
   <button id="dSettings" class="hide"><span>⚙️</span>Settings</button>
   <button id="dInstall" class="hide"><span>📲</span>Install</button>
@@ -654,18 +699,36 @@ document.addEventListener('visibilitychange', sync);
 addEventListener('online', sync);
 addEventListener('storage', sync);
 
-/* ============ CLOCK / SHIFT (IST) ============ */
+/* ============ HOME STYLES (saved on this device) ============ */
+const STYLES = [['cards','🃏','3D Cards'],['icons','📱','Phone icons'],['list','📃','Sliding list'],['bubbles','🫧','Bubbles']];
+const setStyle = k => { document.body.dataset.style = k; store.set('od_style', k); };
+setStyle(store.get('od_style') || 'cards');
+$('dStyle').onclick = () => {
+  const f = sheet('Choose home style', `<div class="styles">${STYLES.map(([k,i,n]) => `<button type="button" class="btn ${document.body.dataset.style===k?'sel':''}" data-k="${k}"><b>${i}</b>${n}</button>`).join('')}</div>`);
+  f.querySelector('.styles').onclick = e => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    setStyle(b.dataset.k); render(); closeSheet();   // render again so the entrance animation plays
+  };
+};
+
+/* ============ CLOCK (IST) ============ */
 function tick(){
   const now = new Date();
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(now).map(x => [x.type, x.value]));
-  const h = +p.hour, m = +p.minute, mins = h*60+m;
-  const [name, start] = h >= 6 && h < 14 ? ['Morning shift', 360] : h >= 14 && h < 22 ? ['Evening shift', 840] : ['Night shift', 1320];
-  $('clock').textContent = `${p.hour}:${p.minute}`; $('shift').textContent = name;
-  $('arc').style.strokeDashoffset = 282.74 * (1 - ((mins - start + 1440) % 1440) / 480);
+  const h = +p.hour;
+  $('clock').textContent = `${p.hour}:${p.minute}`;
   $('greet').textContent = h < 4 ? '🌙 On watch tonight' : h < 12 ? '🌅 Good morning' : h < 17 ? '☀️ Good afternoon' : h < 21 ? '🌆 Good evening' : '🌙 Good night';
   $('dateLine').textContent = new Intl.DateTimeFormat('en-IN', {timeZone:'Asia/Kolkata', weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(now);
 }
-setInterval(tick, 5000);
+setInterval(tick, 1000);
+(function sweep(){
+  const n = Date.now(), frac = (n % 60000) / 60000;   // one full round every minute
+  $('arc').style.strokeDashoffset = 282.74 * (1 - frac);
+  $('secDot').style.transform = `rotate(${frac*360}deg)`;
+  const sec = String(Math.floor(frac*60)).padStart(2,'0') + ' sec';
+  if ($('secs').textContent !== sec) $('secs').textContent = sec;
+  requestAnimationFrame(sweep);
+})();
 
 /* ============ SPARKS ============ */
 (() => {
